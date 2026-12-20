@@ -1,0 +1,10 @@
+{
+  "name": "ai-baoyan-community-platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests.mjs auth-tests.mjs discussion-tests.mjs",
+    "start": "node preview.mjs"
+  }
+}

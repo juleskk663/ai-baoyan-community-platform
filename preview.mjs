@@ -1,0 +1,3 @@
+import fs from 'node:fs';import {fileURLToPath} from 'node:url';import {database} from './local-db.mjs';import {createCampusServer} from './auth-server.mjs';
+if(fs.existsSync('.env'))process.loadEnvFile('.env');fs.mkdirSync('.local',{recursive:true});const db=database('.local/campus.sqlite');
+createCampusServer(db,{env:{HIAGENT_BASE_URL:process.env.HIAGENT_BASE_URL,HIAGENT_API_KEY:process.env.HIAGENT_API_KEY}}).listen(4317,'127.0.0.1',()=>{fs.writeFileSync('.local/server.json',JSON.stringify({pid:process.pid,script:fileURLToPath(import.meta.url)}));console.log('Campus http://127.0.0.1:4317 · Email registration and session login enabled')});
